@@ -1,3 +1,4 @@
+
 server:
   port: 8083
 
@@ -5,8 +6,22 @@ spring:
   application:
     name: bff-agendador-tarefas
 
+  cloud:
+    openfeign:
+      httpclient:
+        hc5:
+          enabled: true
+
 usuario:
   url: http://localhost:8080/usuario
+  email: admin@admin
+  senha: "1234"
 
 agendador-tarefas:
   url: http://localhost:8081/tarefas
+
+notificacao:
+  url: http://localhost:8082/notificacao
+
+cron:
+  horario: "0 0/5 * * * ?"
