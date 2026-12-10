@@ -6,6 +6,7 @@ import com.niltonpereira.bff_agendador_tarefas.business.dto.in.EnderecoDTOReques
 import com.niltonpereira.bff_agendador_tarefas.business.dto.in.LoginRequest;
 import com.niltonpereira.bff_agendador_tarefas.business.dto.in.TelefoneDTORequest;
 import com.niltonpereira.bff_agendador_tarefas.business.dto.in.UsuarioDTORequest;
+import com.niltonpereira.bff_agendador_tarefas.business.dto.out.ViaCepDTOResponse;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.*;
 
@@ -52,4 +53,7 @@ public interface UsuarioClient {
                                         @RequestHeader("Authorization") String token);
 
 
+
+    @GetMapping("/endereco/{cep}")
+    ViaCepDTOResponse buscarDadosCep(@PathVariable String cep);
 }
