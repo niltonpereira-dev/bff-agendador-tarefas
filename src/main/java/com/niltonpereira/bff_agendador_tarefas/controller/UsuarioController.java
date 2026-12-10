@@ -6,6 +6,7 @@ import com.niltonpereira.bff_agendador_tarefas.business.dto.in.EnderecoDTOReques
 import com.niltonpereira.bff_agendador_tarefas.business.dto.in.LoginRequest;
 import com.niltonpereira.bff_agendador_tarefas.business.dto.in.TelefoneDTORequest;
 import com.niltonpereira.bff_agendador_tarefas.business.dto.in.UsuarioDTORequest;
+import com.niltonpereira.bff_agendador_tarefas.business.dto.out.ViaCepDTOResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -106,8 +107,7 @@ public class UsuarioController {
     @ApiResponse(responseCode = "403", description = "Usuário já cadastrado")
     @ApiResponse(responseCode = "500", description = "Erro de servidor")
     @ApiResponse(responseCode = "401", description = "Credenciais inválidas")
-    public ResponseEntity<EnderecoDTORequest> cadastroEndereco(@RequestBody EnderecoDTORequest enderecoDTORequest,
-                                                               @RequestHeader(name = "Authorization", required = false) String token){
+    public ResponseEntity<EnderecoDTORequest> cadastroEndereco(@RequestBody EnderecoDTORequest enderecoDTORequest, @RequestHeader(name = "Authorization", required = false) String token){
 
         return ResponseEntity.ok(usuarioService.cadastraEndereco(token, enderecoDTORequest));
     }
@@ -120,8 +120,18 @@ public class UsuarioController {
     @ApiResponse(responseCode = "401", description = "Credenciais inválidas")
     public ResponseEntity<TelefoneDTORequest> cadastroTelefone(@RequestBody TelefoneDTORequest telefoneDTORequest,
                                                                @RequestHeader(name = "Authorization", required = false) String token){
-
         return ResponseEntity.ok(usuarioService.cadastraTelefone(token, telefoneDTORequest));
     }
+
+    @GetMapping("/endereco/{cep}")
+    @Operation(summary = "Buscar endereço pelo cep", description = "Buscar dados de endereço recebendo um ceo")
+    @ApiResponse(responseCode = "200", description = "Dados de enderecço retornados com sucesso")
+    @ApiResponse(responseCode = "400", description = "Cep inválido")
+    @ApiResponse(responseCode = "500", description = "Erro de servidor")
+    public ResponseEntity<ViaCepDTOResponse> buscarEnderecoCep(@PathVariable("cep") String cep){
+
+        return ResponseEntity.ok(usuarioService.buscarEnderecoPorCep(cep));
+    }
+
 
 }

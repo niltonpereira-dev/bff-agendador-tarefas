@@ -4,6 +4,7 @@ import com.niltonpereira.bff_agendador_tarefas.business.dto.in.EnderecoDTOReques
 import com.niltonpereira.bff_agendador_tarefas.business.dto.in.LoginRequest;
 import com.niltonpereira.bff_agendador_tarefas.business.dto.in.TelefoneDTORequest;
 import com.niltonpereira.bff_agendador_tarefas.business.dto.in.UsuarioDTORequest;
+import com.niltonpereira.bff_agendador_tarefas.business.dto.out.ViaCepDTOResponse;
 import com.niltonpereira.bff_agendador_tarefas.infrastructure.client.UsuarioClient;
 
 import lombok.RequiredArgsConstructor;
@@ -55,6 +56,8 @@ public class UsuarioService {
         return usuarioClient.cadastroTelefone(telefoneDTO, token);
      }
 
-
+     public ViaCepDTOResponse buscarEnderecoPorCep(String cep) {
+         return usuarioClient.buscarDadosCep(cep);
+     }
 
 }
